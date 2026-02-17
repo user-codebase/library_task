@@ -70,3 +70,15 @@ def api_book_detail(book_id):
         db.session.delete(book)
         db.session.commit()
         return jsonify({"result": True})
+
+
+@app.route("/api/v1/authors/", methods=["GET"])
+def api_authors():
+    authors = Author.query.all()
+    return jsonify([
+        {
+            "id": a.id,
+            "name": a.name,
+            "books": [{"id": b.id, "title": b.title} for b in a.books]
+        } for a in authors
+    ])
